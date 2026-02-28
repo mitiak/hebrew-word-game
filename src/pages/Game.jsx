@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { hfClient } from "@/api/hfClient";
 import { WordStorage } from "@/lib/wordStorage";
 import { motion } from "framer-motion";
 import WordInput from "../components/game/WordInput";
@@ -15,7 +15,7 @@ const POINTS_PER_WORD = 10;
 // Common Hebrew words that are clearly real words
 // We'll use the LLM to validate any Hebrew word
 async function validateAndGetImage(word) {
-  const result = await base44.integrations.Core.InvokeLLM({
+  const result = await hfClient.integrations.Core.InvokeLLM({
     prompt: `
       You are a tool that checks if a given Hebrew word is a real, common Hebrew word suitable for a 5-year-old child's vocabulary game.
 
@@ -97,7 +97,7 @@ export default function Game() {
 
       if (validation.is_valid && validation.image_prompt) {
         // Generate image
-        const imgResult = await base44.integrations.Core.GenerateImage({
+        const imgResult = await hfClient.integrations.Core.GenerateImage({
           prompt: validation.image_prompt
         });
 

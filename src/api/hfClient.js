@@ -47,14 +47,14 @@ async function InvokeLLM({ prompt, response_json_schema }) {
 }
 
 // ── Image generation: text → base64 data URL ─────────────────────────────────
-// Uses HuggingFace Inference API with FLUX.1-schnell (Apache-2.0, free tier).
+// Uses router.huggingface.co (CORS-enabled, supports browser calls).
 // Response is raw binary PNG — converted to base64 data URL for use in <img>.
 // Includes retry logic for 503 model-warmup responses.
 
 async function GenerateImage({ prompt }, retries = 3) {
   for (let attempt = 0; attempt < retries; attempt++) {
     const response = await fetch(
-      'https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell',
+      'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell',
       {
         method: 'POST',
         headers: {
@@ -96,8 +96,8 @@ async function GenerateImage({ prompt }, retries = 3) {
   throw new Error('Image generation failed after retries');
 }
 
-// ── Exported surface — matches the shape used in Game.jsx ────────────────────
-export const base44 = {
+// ── Exported surface ──────────────────────────────────────────────────────────
+export const hfClient = {
   integrations: {
     Core: {
       InvokeLLM,
